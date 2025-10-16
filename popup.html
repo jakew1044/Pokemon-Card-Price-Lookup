@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pokemon Card Price Lookup</title>
+  <style>
+    body {
+      width: 600px;
+      padding: 30px;
+      font-family: 'Poppins', sans-serif;
+      background-color: #1a1a1a;
+      color: #ffffff;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #ff4d4d;
+      text-align: center;
+      font-weight: 600;
+    }
+    h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #ff4d4d;
+      font-weight: 500;
+    }
+    input, select {
+      width: calc(100% - 20px); /* Adjusted width to fit container */
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #444;
+      font-size: 14px;
+      background-color: #2a2a2a;
+      color: #ffffff;
+    }
+    input:focus, select:focus {
+      border-color: #ff4d4d;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: none;
+      background-color: #ff4d4d;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #e60000;
+    }
+    button.secondary {
+      background-color: #666;
+    }
+    button.secondary:hover {
+      background-color: #555;
+    }
+    #savedPrices, #netProfit, .final-profit {
+      margin-top: 20px;
+    }
+    .card-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 10px;
+      background-color: #2a2a2a;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    .card-item img {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+      border-radius: 5px;
+    }
+    .card-item span {
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      text-transform: capitalize;
+    }
+    .card-item button {
+      width: auto;
+      padding: 5px 10px;
+      font-size: 12px;
+      margin-left: 10px;
+    }
+    #total, #netProfitTotal, #finalProfitResult {
+      font-weight: bold;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #ffffff;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    ul li {
+      margin-bottom: 10px;
+    }
+    .pokemon-images {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+    .pokemon-images img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid #ff4d4d;
+    }
+    .final-profit {
+      padding: 10px;
+      background-color: #333;
+      border-radius: 5px;
+      text-align: center;
+    }
+    .final-profit h3 {
+      margin-bottom: 10px;
+      color: #ff4d4d;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <h1>Pokemon Card Price Lookup</h1>
+
+  <div class="pokemon-images">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu">
+  </div>
+
+  <input type="text" id="cardName" placeholder="Enter Pokemon card name">
+  <button id="lookupButton">Lookup Price on TCGPlayer</button>
+
+  <input type="text" id="cardPrice" placeholder="Enter card price">
+  <button id="saveButton">Save Price</button>
+
+  <div id="savedPrices">
+    <h3>Saved Prices</h3>
+    <ul id="savedPricesList"></ul>
+    <div id="total">Total: $0.00</div>
+  </div>
+
+  <div id="netProfit">
+    <h3>Net Profit Calculator</h3>
+    <ul id="netProfitList"></ul>
+    <div id="netProfitTotal">Total Net Profit: $0.00</div>
+  </div>
+
+  <div class="final-profit">
+    <h3>Final Profit Calculator</h3>
+    <input type="text" id="collectionCost" placeholder="Enter total collection cost">
+    <select id="stateTax">
+      <option value="0">Select State</option>
+      <option value="0.04">AL - Alabama (4%)</option>
+      <option value="0">AK - Alaska (0%)</option>
+      <option value="0.056">AZ - Arizona (5.6%)</option>
+      <option value="0.065">AR - Arkansas (6.5%)</option>
+      <option value="0.0725">CA - California (7.25%)</option>
+      <option value="0.029">CO - Colorado (2.9%)</option>
+      <option value="0.0635">CT - Connecticut (6.35%)</option>
+      <option value="0">DE - Delaware (0%)</option>
+      <option value="0.06">FL - Florida (6%)</option>
+      <option value="0.04">GA - Georgia (4%)</option>
+      <option value="0.04">HI - Hawaii (4%)</option>
+      <option value="0.06">ID - Idaho (6%)</option>
+      <option value="0.0625">IL - Illinois (6.25%)</option>
+      <option value="0.07">IN - Indiana (7%)</option>
+      <option value="0.06">IA - Iowa (6%)</option>
+      <option value="0.065">KS - Kansas (6.5%)</option>
+      <option value="0.06">KY - Kentucky (6%)</option>
+      <option value="0.0445">LA - Louisiana (4.45%)</option>
+      <option value="0.055">ME - Maine (5.5%)</option>
+      <option value="0.06">MD - Maryland (6%)</option>
+      <option value="0.0625">MA - Massachusetts (6.25%)</option>
+      <option value="0.06">MI - Michigan (6%)</option>
+      <option value="0.06875">MN - Minnesota (6.875%)</option>
+      <option value="0.07">MS - Mississippi (7%)</option>
+      <option value="0.04225">MO - Missouri (4.225%)</option>
+      <option value="0">MT - Montana (0%)</option>
+      <option value="0.055">NE - Nebraska (5.5%)</option>
+      <option value="0.0685">NV - Nevada (6.85%)</option>
+      <option value="0">NH - New Hampshire (0%)</option>
+      <option value="0.06625">NJ - New Jersey (6.625%)</option>
+      <option value="0.05125">NM - New Mexico (5.125%)</option>
+      <option value="0.04">NY - New York (4%)</option>
+      <option value="0.0475">NC - North Carolina (4.75%)</option>
+      <option value="0.05">ND - North Dakota (5%)</option>
+      <option value="0.0575">OH - Ohio (5.75%)</option>
+      <option value="0.045">OK - Oklahoma (4.5%)</option>
+      <option value="0">OR - Oregon (0%)</option>
+      <option value="0.06">PA - Pennsylvania (6%)</option>
+      <option value="0.07">RI - Rhode Island (7%)</option>
+      <option value="0.06">SC - South Carolina (6%)</option>
+      <option value="0.045">SD - South Dakota (4.5%)</option>
+      <option value="0.07">TN - Tennessee (7%)</option>
+      <option value="0.0625">TX - Texas (6.25%)</option>
+      <option value="0.0485">UT - Utah (4.85%)</option>
+      <option value="0.06">VT - Vermont (6%)</option>
+      <option value="0.053">VA - Virginia (5.3%)</option>
+      <option value="0.065">WA - Washington (6.5%)</option>
+      <option value="0.06">WV - West Virginia (6%)</option>
+      <option value="0.05">WI - Wisconsin (5%)</option>
+      <option value="0.04">WY - Wyoming (4%)</option>
+    </select>
+    <button id="calculateFinalProfit">Calculate Final Profit</button>
+    <div id="finalProfitResult">Final Profit: $0.00</div>
+  </div>
+
+  <button id="clearButton" class="secondary">Clear Prices</button>
+  <button id="exportButton" class="secondary">Export to CSV</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

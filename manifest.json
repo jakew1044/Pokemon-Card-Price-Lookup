@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "Pokémon Card Price Lookup",
+    "version": "1.0",
+    "description": "Look up and save live price data for Pokémon cards.",
+    "permissions": ["storage", "tabs", "scripting"],
+    "host_permissions": ["https://www.tcgplayer.com/*"],
+    "action": {
+      "default_popup": "popup.html",
+      "default_icon": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+      }
+    },
+    "background": {
+      "service_worker": "background.js"
+    },
+    "icons": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  }

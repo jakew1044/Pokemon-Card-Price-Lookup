@@ -1,0 +1,9 @@
+To Setup Do The Following:
+(Until I Make It Public)
+1. Copy this link into your browser: chrome://extensions/
+2. Log in if necessary***
+3. In the top right, "toggle developer" mode to on
+4. Click "Load unpacked" in the top left
+5. Upload this entire folder
+
+Enjoy!
